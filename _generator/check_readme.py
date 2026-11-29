@@ -112,9 +112,9 @@ ck(
     0,
 )
 ck(
-    "main README lists current nickel rows",
-    f"| Assay rows | 11,526 | {len(a):,} | 5,990 |"
-    in open(os.path.join(B, "README.md")).read(),
+    "nickel vignette page lists current assay rows",
+    f"| Assay intervals | {len(a):,} ("
+    in open(os.path.join(B, "docs", "02-nikel-laterit.md")).read(),
     True,
     0,
 )

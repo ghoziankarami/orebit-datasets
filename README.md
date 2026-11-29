@@ -19,59 +19,30 @@ and commercial software. Just credit Orebit.id.
 Reading or importing the CSVs needs no Python installation. Python and the
 pinned dependencies are only needed for generators and validation.
 
-## The three drillhole datasets
+## Datasets
 
-| | `01-emas-epitermal` | `02-nikel-laterit` | `03-timah-placer` |
-|---|---|---|---|
-| Commodity | Gold–silver | Nickel–cobalt | Tin |
-| Style | Low-sulphidation epithermal vein | Ni laterite over ultramafic | Alluvial placer (cassiterite) |
-| Indonesian analogue | Pongkor / Cikotok, West Java | Sorowako / Halmahera | Bangka–Belitung |
-| Geometry | Steep tabular vein, dip 75° | Sub-horizontal layered profile | Buried palaeochannel |
-| Drilling | 103 angled holes, 20,187 m | 350 vertical holes, 8,811.5 m | 500 vertical holes, 5,867 m |
-| Pattern | 30 m sections, 4 holes deep | Curved prospect, 100 m regional + selective 50 m infill | 100 m lines × 25 m holes |
-| Sample | 1 m in vein / 2 m waste | 1 m | 1 m |
-| Assay rows | 11,526 | 8,896 | 5,990 |
-| Grade CV | **1.66** (in vein) | **0.29** (in saprolite) | **1.42** (in kaksa) |
-| Grade unit | g/t | % | kg/m³ |
+Each row links to a vignette page (stats, preview, tables), a notebook that runs
+every step (opens in Colab), and an interactive 3D page (download, open in a browser).
 
-The grade distributions differ between the vein, laterite profile, and basal
-placer layer, allowing the same workflow to be tested on contrasting inputs.
+| Dataset | What it is | Vignette | Notebook | 3D |
+|---|---|---|---|---|
+| `01-emas-epitermal` | Epithermal gold–silver vein, 103 angled holes, g/t | [page](docs/01-emas-epitermal.md) | [ipynb](docs/notebooks/01-emas-epitermal.ipynb) | [html](docs/3d/01-emas-epitermal.html) |
+| `02-nikel-laterit` | Nickel–cobalt laterite, 350 vertical holes, % | [page](docs/02-nikel-laterit.md) | [ipynb](docs/notebooks/02-nikel-laterit.ipynb) | [html](docs/3d/02-nikel-laterit.html) |
+| `03-timah-placer` | Alluvial tin in a palaeochannel, 500 vertical holes, kg/m³ | [page](docs/03-timah-placer.md) | [ipynb](docs/notebooks/03-timah-placer.ipynb) | [html](docs/3d/03-timah-placer.html) |
+| `04-emas-open-pit` | Open-pit gold (Gunung Kencana): 104 holes + topography + 116,056 blocks, `EPSG:32748` | [page](docs/04-emas-open-pit.md) | [ipynb](docs/notebooks/04-emas-open-pit.ipynb) | [html](docs/3d/04-emas-open-pit.html) |
+| `05-nikel-laterit-open-pit` | Open-pit nickel laterite (Lamonto): 155 holes + topography + 28,855 blocks, `EPSG:32751` | [page](docs/05-nikel-laterit-open-pit.md) | [ipynb](docs/notebooks/05-nikel-laterit-open-pit.ipynb) | [html](docs/3d/05-nikel-laterit-open-pit.html) |
 
-## The two cross-app open-pit bundles
+Grade statistics differ on purpose: gold is very skewed (CV 1.66 in vein), nickel
+laterite is smooth (CV 0.29 in saprolite), tin is thin and erratic (CV 1.42 in
+kaksa), so one workflow can be tested on contrasting inputs. The open-pit sets
+(`04`, `05`) work end to end across **GeoSuite**, **Orebit Desktop** and **PitOpt**
+(see [Use with Orebit Apps](docs/USE_WITH_OREBIT_APPS.md)).
 
-Each open-pit folder pairs spatially coherent plain-header drillholes
-(`collar`, `survey`, `assay`, `litho`) with a triangulated topographic surface
-(`surface_topo.dxf` / `.csv`) and a 3D `block_model.csv` for end-to-end
-workflows across **GeoSuite**, **Orebit Desktop**, and **PitOpt** (see
-[Use with Orebit Apps](docs/USE_WITH_OREBIT_APPS.md)):
-
-| | `04-emas-open-pit` | `05-nikel-laterit-open-pit` |
-|---|---|---|
-| Deposit | Gunung Kencana (Au–Ag stockwork) | Lamonto (Ni–Co laterite) |
-| CRS / datum | `EPSG:32748` (UTM 48S), MSL | `EPSG:32751` (UTM 51S), MSL |
-| Drillholes | 104 angled holes, 19,160.8 m | 155 vertical holes, 4,313.0 m |
-| Assay rows | 12,669 (1 m ore / 2 m waste) | 4,313 (1 m) |
-| Block model | 116,056 blocks (`15 × 15 × 10 m`) | 28,855 blocks (`25 × 25 × 2 m`) |
-| Topography | `surface_topo.dxf` (6,728 faces) + `.csv` | `surface_topo.dxf` (4,200 faces) + `.csv` |
-
-## Preview
-
-Each preview shows the plan view, a vertical section and, for the open-pit sets,
-a block-model bench. Colour is the main grade (log scale for gold and tin).
-
-![01 epithermal gold](figures/preview-01-emas-epitermal.png)
-![02 nickel laterite](figures/preview-02-nikel-laterit.png)
-![03 alluvial tin](figures/preview-03-timah-placer.png)
-![04 open-pit gold](figures/preview-04-emas-open-pit.png)
 ![05 open-pit nickel laterite](figures/preview-05-nikel-laterit-open-pit.png)
 
-- **Interactive 3D** (drillholes, assay samples, topography, blocks above cut-off):
-  download and open in a browser, from `docs/3d/<dataset>.html`.
-- **Vignette notebook**: [`docs/VIGNETTE.ipynb`](docs/VIGNETTE.ipynb) shows each file's
-  first rows, how hole paths are computed, and all five previews.
-  [Open in Colab](https://colab.research.google.com/github/ghoziankarami/orebit-datasets/blob/main/docs/VIGNETTE.ipynb).
-- Regenerate: `python -m pip install -r _generator/requirements-preview.txt`, then
-  `python _generator/make_preview.py`.
+Preview: plan view, vertical section and block-model bench (example: `05`).
+Regenerate everything with `python -m pip install -r _generator/requirements-preview.txt`
+then `python _generator/make_preview.py` and `python _generator/make_vignettes.py`.
 
 ---
 
@@ -106,8 +77,8 @@ orebit-datasets/
 ├── 03-timah-placer/       collar · survey · assay · litho · README
 ├── 04-emas-open-pit/      collar · survey · assay · litho · block_model · surface_topo · README
 ├── 05-nikel-laterit-open-pit/ collar · survey · assay · litho · block_model · surface_topo · README
-├── figures/               deposit-styles.png · grade-distributions.png · preview-*.png
-├── docs/                  guides · VIGNETTE.ipynb · 3d/ (interactive pages)
+├── figures/               deposit-styles.png · grade-distributions.png · preview-*.png · stats-*.png
+├── docs/                  guides · <dataset>.md vignettes · notebooks/ · 3d/
 ├── _generator/            the models that produced everything
 │   ├── common.py            noise fields + minimum-curvature desurvey
 │   ├── gen_emas.py          gold
@@ -117,7 +88,8 @@ orebit-datasets/
 │   ├── check_readme.py      checks reference counts and selected statistics
 │   ├── validate_openpit.py  checks open-pit block models and surface files
 │   ├── make_figures.py      the figures above
-│   └── make_preview.py      preview PNGs and 3D HTML pages
+│   ├── make_preview.py      preview PNGs and 3D HTML pages
+│   └── make_vignettes.py    vignette pages, stats figures, notebooks
 ├── CITATION.cff
 ├── LICENSE.txt            CC BY 4.0
 └── README.md
