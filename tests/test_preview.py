@@ -33,3 +33,14 @@ class PreviewSmoke(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipIf(mp is None, "matplotlib/plotly not installed")
+class VignetteSmoke(unittest.TestCase):
+    def test_every_dataset_has_a_page(self):
+        import make_vignettes as mv
+        for name in mp.DATASETS:
+            text = mv.page(name)
+            self.assertIn(f"# {name}", text)
+            self.assertIn("by lithology", text)
+            self.assertEqual("block_model" in mp.load(name), "Block model by domain" in text)

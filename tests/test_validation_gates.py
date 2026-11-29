@@ -21,6 +21,8 @@ class ValidationGates(unittest.TestCase):
             shutil.copytree(ROOT / folder, self.root / folder)
         shutil.copytree(ROOT / "_generator", self.root / "_generator")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
+        (self.root / "docs").mkdir()
+        shutil.copyfile(ROOT / "docs" / "02-nikel-laterit.md", self.root / "docs" / "02-nikel-laterit.md")
 
     def tearDown(self):
         self.tmp.cleanup()
