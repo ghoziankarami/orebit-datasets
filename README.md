@@ -268,6 +268,10 @@ prove that measurements actually use the declared unit.
 
 Both checker commands return a nonzero exit status when their checks fail. The statistics checker compares CSV values to explicit reference numbers in its script; it does not parse every number in arbitrary README prose. These checks cover data integrity and documented model statistics, not independent geological validation.
 
+## Orebit Explain practice data
+
+[Download the Pongkor, Pomalaa and Toboali exercises](exercises/orebit-explain/) with the exact CSV versions, units and checksums used in the lessons. All three datasets are synthetic.
+
 ## Core validation exercises
 
 [Three deliberate failure cases](exercises/README.md) teach missing surveys, overlapping assays, orphan records and missing geology. The main nickel files remain the corrected sources. Current GeoSuite Core builds start with the missing-collar-and-geology case; users inspect Validation, download originals and reimport before continuing. Assay/Resource retain prepared data from the complete sources.
